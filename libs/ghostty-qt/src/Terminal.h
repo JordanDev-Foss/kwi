@@ -9,6 +9,7 @@
 #include <QByteArrayView>
 #include <QClipboard>
 #include <QColor>
+#include <QList>
 #include <QObject>
 #include <QPoint>
 #include <QPointF>
@@ -18,6 +19,7 @@
 #include <QString>
 #include <QVector>
 #include <Qt>
+#include <array>
 #include <functional>
 #include <memory>
 #include <optional>
@@ -58,6 +60,7 @@ struct SelectionEvent {
     int repeatInterval{0};
     int repeatDistance{0};
     bool rectangle{false};
+    std::function<QRegion(const Frame &, QPoint)> linkAt{};
 };
 
 enum class SelectionAdjustment {
@@ -86,9 +89,48 @@ struct Progress {
     int percent{-1}; // Unknown, or a value from 0 to 100.
 };
 
+struct ProgramStatus {
+    enum class State {
+        Idle,
+        Working,
+        Done,
+        Blocked,
+        Error,
+    };
+
+    enum class Kind {
+        None,
+        Permission,
+        Question,
+        Auth,
+    };
+
+    QString id;
+    State state{State::Idle};
+    Kind kind{Kind::None};
+    int percent{-1};
+    QString title;
+    QString message;
+
+    [[nodiscard]] bool isResult() const
+    {
+        return state == State::Done || state == State::Error;
+    }
+
+    bool operator==(const ProgramStatus &) const = default;
+};
+
 struct Notification {
     QString title;
     QString body;
+};
+
+struct FaintColors {
+    QColor foreground;
+    QColor background;
+    std::array<QColor, 8> ansi;
+
+    bool operator==(const FaintColors &) const = default;
 };
 
 struct MouseEvent {
@@ -141,8 +183,14 @@ public:
     bool snapshot(Frame &frame);
 
     void setScrollbackLines(qint64 lines);
-    void setColors(QColor foreground, QColor background, const QVector<QRgb> &palette, QColor boldForeground = {});
-    void setDecorations(QColor cursor, QColor selectionForeground, QColor selectionBackground);
+    void setColors(QColor foreground,
+                   QColor background,
+                   const QVector<QRgb> &palette,
+                   QColor boldForeground = {},
+                   const std::optional<FaintColors> &faintColors = {});
+    void setBoldRendering(bool useBoldFont, bool useBrightColors);
+    // An invalid cursorText uses the cell background.
+    void setDecorations(QColor cursor, QColor cursorText, QColor selectionForeground, QColor selectionBackground);
     void setDefaultCursor(CursorStyle style, bool blinking);
     void setTerminfoName(QByteArrayView name);
     void setApplicationIdentity(QByteArrayView identity);
@@ -160,6 +208,7 @@ public:
     bool select(QPoint first, QPoint last, bool rectangle = false);
     bool selectionGesture(const SelectionEvent &event);
     [[nodiscard]] bool canExtendSelectionGesture() const;
+    [[nodiscard]] bool isSelectionClick() const;
     [[nodiscard]] bool selectionAutoscroll() const;
     void cancelSelectionGesture();
     [[nodiscard]] std::optional<QPoint> adjustSelection(SelectionAdjustment adjustment, bool extendSelection);
@@ -174,12 +223,16 @@ public:
     [[nodiscard]] QString commandOutput() const;
     [[nodiscard]] QString linkAt(QPoint cell) const;
     [[nodiscard]] QString workingDirectoryUrl() const;
+    void clearWorkingDirectory();
 
     void clearScrollback();
     void clearProcessMetadata(); // Retains screen, modes and history for a new process.
     void reset();
 
     [[nodiscard]] Progress progress() const;
+    [[nodiscard]] const QList<ProgramStatus> &programStatuses() const;
+    void finishProgram();
+    void acknowledgeProgramStatus();
     [[nodiscard]] std::optional<Notification> takeNotification();
 
     [[nodiscard]] QByteArray encodeKey(const QKeyEvent &event, KeyboardLocks locks = {});
@@ -190,6 +243,7 @@ public:
     [[nodiscard]] bool isModeEnabled(Mode mode) const;
     [[nodiscard]] Qt::CursorShape mouseCursorShape() const;
     [[nodiscard]] bool mouseTracking() const;
+    [[nodiscard]] std::optional<bool> mouseShiftCapture() const;
 
     [[nodiscard]] static QString version();
 

@@ -21,6 +21,7 @@
 #include <QTimer>
 #include <QUrl>
 #include <QVariant>
+#include <QVariantMap>
 #include <QtQmlIntegration/qqmlintegration.h>
 #include <optional>
 
@@ -46,7 +47,7 @@ struct TerminalColors;
  * process. Its size determines the terminal's columns and rows, and it accepts
  * keyboard input when it has \l {Item::activeFocus}{active focus}.
  *
- * \l Terminal adds a scrollbar, a visual bell and a keyboard selection cursor
+ * \l Terminal adds a scrollbar, an optional visual bell and a keyboard selection cursor
  * around this view. Use TerminalView directly when providing those controls
  * yourself. The embedding application handles context menus, link activation
  * and any required paste confirmation through the corresponding signals.
@@ -85,10 +86,20 @@ class KWI_TERMINAL_EXPORT TerminalView : public QQuickItem
      */
     Q_PROPERTY(qreal fontPointSize READ fontPointSize WRITE setFontPointSize NOTIFY fontChanged)
     /*!
+     * \qmlproperty var TerminalView::fontFeatures
+     * OpenType features to override in the terminal font. Each key is a
+     * four-character tag and each value is a non-negative integer. For example,
+     * \c {fontFeatures: ({ "calt": 0, "ss01": 1 })} disables contextual
+     * alternates and enables the first stylistic set.
+     *
+     * The default is an empty map, which leaves the font's features unchanged.
+     */
+    Q_PROPERTY(QVariantMap fontFeatures READ fontFeatures WRITE setFontFeatures NOTIFY fontChanged)
+    /*!
      * \qmlproperty string TerminalView::colorScheme
      * The terminal color scheme identifier. The default, \c system, follows the
-     * application palette's text and base colors. ANSI colors remain a separate
-     * terminal palette.
+     * application palette's text and base colors. The 16 ANSI colors adapt to
+     * the background.
      *
      * \table
      * \header \li Identifier \li Source
@@ -107,6 +118,22 @@ class KWI_TERMINAL_EXPORT TerminalView : public QQuickItem
      * \sa foregroundColor, backgroundColor
      */
     Q_PROPERTY(QString colorScheme READ colorScheme WRITE setColorScheme NOTIFY appearanceChanged)
+    /*!
+     * \qmlproperty bool TerminalView::boldFontEnabled
+     * Whether text marked bold uses a heavier font. The default is true.
+     * This does not change the text color. \l boldIsBright controls whether
+     * bold text uses bright colors.
+     */
+    Q_PROPERTY(bool boldFontEnabled READ boldFontEnabled WRITE setBoldFontEnabled NOTIFY appearanceChanged)
+    /*!
+     * \qmlproperty bool TerminalView::boldIsBright
+     * Whether bold text uses bright colors. The default is false.
+     * When enabled, default-colored text uses the scheme's bold foreground,
+     * if specified, and ANSI palette entries 0 through 7 use entries 8 through
+     * 15 instead. Other palette entries and explicit RGB colors are unchanged.
+     * This is independent of \l boldFontEnabled.
+     */
+    Q_PROPERTY(bool boldIsBright READ boldIsBright WRITE setBoldIsBright NOTIFY appearanceChanged)
     /*!
      * \qmlproperty color TerminalView::foregroundColor
      * \readonly
@@ -261,8 +288,8 @@ class KWI_TERMINAL_EXPORT TerminalView : public QQuickItem
     /*!
      * \qmlproperty rect TerminalView::selectionCursorRectangle
      * \readonly
-     * The keyboard selection cursor's rectangle in view coordinates. Use it only
-     * while keyboardSelectionMode is true. \l Terminal uses this to draw the cursor.
+     * The keyboard selection cursor's rectangle in view coordinates.
+     * The rectangle is empty when the cursor is outside the viewport.
      */
     Q_PROPERTY(QRectF selectionCursorRectangle READ selectionCursorRectangle NOTIFY keyboardSelectionChanged)
 
@@ -277,6 +304,8 @@ public:
     void setFontFamily(const QString &family);
     [[nodiscard]] qreal fontPointSize() const;
     void setFontPointSize(qreal size);
+    [[nodiscard]] QVariantMap fontFeatures() const;
+    void setFontFeatures(const QVariantMap &features);
     /*!
      * \qmlmethod size TerminalView::sizeForGrid(int columns, int rows)
      * Returns the logical view size needed for \a columns and \a rows with the
@@ -286,6 +315,10 @@ public:
     [[nodiscard]] Q_INVOKABLE QSizeF sizeForGrid(int columns, int rows) const;
     [[nodiscard]] QString colorScheme() const;
     void setColorScheme(const QString &scheme);
+    [[nodiscard]] bool boldFontEnabled() const;
+    void setBoldFontEnabled(bool enabled);
+    [[nodiscard]] bool boldIsBright() const;
+    void setBoldIsBright(bool bright);
     [[nodiscard]] QColor foregroundColor() const;
     [[nodiscard]] QColor backgroundColor() const;
     [[nodiscard]] qreal backgroundOpacity() const;
@@ -319,7 +352,7 @@ public:
 
     /*!
      * \qmlmethod list<var> TerminalView::links()
-     * Returns the links in the visible viewport, with duplicate URLs removed.
+     * Returns visible links in screen order. For repeated URLs, the first label is used.
      * Each entry has a \c url and a \c label string. This includes both explicit
      * terminal hyperlinks and links detected in text.
      */
@@ -516,7 +549,7 @@ private:
     static constexpr qreal Padding{1};
 
     void changeSession(Session *newSession);
-    int wheelSteps(QPoint pixelDelta, QPoint angleDelta, int stepsPerNotch);
+    QPoint wheelSteps(QPoint pixelDelta, QPoint angleDelta, bool mouseReporting);
 
     friend class TerminalAccessible;
     static void installAccessibility();
@@ -525,6 +558,7 @@ private:
     void refresh();
     void reloadColors();
     void applyColors(const TerminalColors &colors);
+    void updateBoldRendering();
     void updateMetrics();
     void resizeTerminal();
     void updateCursorDefaults();
@@ -535,13 +569,13 @@ private:
     void encodeKey(QKeyEvent *event);
     void showContextMenu();
     bool handleSelectionKey(QKeyEvent *event);
-    [[nodiscard]] QPoint glyphStart(QPoint cell) const;
     [[nodiscard]] QPoint cellAt(QPointF position) const;
     [[nodiscard]] QPointF terminalPosition(QPointF position) const;
     [[nodiscard]] QUrl linkAtPosition(QPointF position, QRegion *cells = nullptr) const;
     bool reportMouse(QMouseEvent *event, bool release, bool motion);
+    bool shouldReportMouse(Qt::KeyboardModifiers modifiers) const;
     void sendMouse(GhosttyQt::MouseEvent event);
-    void updateSelection(GhosttyQt::SelectionEvent::Type type, QPointF position, quint64 timestamp = 0);
+    bool updateSelection(GhosttyQt::SelectionEvent::Type type, QPointF position, quint64 timestamp = 0);
     void updateHoveredLink(std::optional<QPointF> position, Qt::KeyboardModifiers modifiers);
     [[nodiscard]] bool linkActivationAllowed(Qt::KeyboardModifiers modifiers) const;
     void openLink();
@@ -552,7 +586,10 @@ private:
     quint64 m_frameRevision{0};
     QFont m_font;
     QString m_fontFamily;
+    QVariantMap m_fontFeatures;
     QString m_colorScheme{QStringLiteral("system")};
+    bool m_boldFontEnabled{true};
+    bool m_boldIsBright{false};
     QString m_cursorStyle{QStringLiteral("block")};
 
     TerminalSearch *m_search;
@@ -579,9 +616,10 @@ private:
     qreal m_pointSize{0};
     qreal m_backgroundOpacity{1};
 
-    qreal m_wheelAngleRemainder{0};
-    qreal m_wheelPixelRemainder{0};
+    QPointF m_wheelAngleRemainder;
+    QPointF m_wheelPixelRemainder;
     qreal m_zoomWheelRemainder{0};
+    bool m_wheelReportsMouse{false};
     int m_wheelStepsPerNotch{0};
     QSet<quint64> m_pressedKeys;
 

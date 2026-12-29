@@ -47,7 +47,13 @@ public:
                                 const QColor &foreground,
                                 const QColor &background,
                                 const QVariantList &ansi,
-                                const QColor &boldForeground = {});
+                                const QColor &boldForeground = {},
+                                bool createCopy = false,
+                                const QVariantMap &faintColors = {},
+                                const QColor &cursor = {},
+                                const QColor &cursorText = {},
+                                const QColor &selectionForeground = {},
+                                const QColor &selectionBackground = {});
 
     Q_INVOKABLE void clearError();
 
@@ -61,7 +67,7 @@ private:
     void setError(const QString &error);
 
     TerminalSettings *m_settings;
-    QVariantList m_entries{};
+    mutable QVariantList m_entries{};
     QString m_error{};
 };
 }

@@ -7,7 +7,6 @@
 #include "settings/LaunchSettings.h"
 #include "settings/TerminalSettings.h"
 #include <QDir>
-#include <QFont>
 #include <QStringList>
 #include <QStringView>
 #include <array>
@@ -102,10 +101,7 @@ QVariant property(const TerminalSession *session, const QString &name)
     }
 
     if (name == u"Font") {
-        QFont font{settings->fontFamily()};
-        font.setPointSizeF(settings->fontPointSize());
-
-        return font;
+        return settings->terminalFont();
     }
 
     if (name == u"ColorScheme") {
@@ -166,12 +162,12 @@ QVariant property(const TerminalSession *session, const QString &name)
         return settings->copyOnSelect();
     }
 
-    // Report Kwi's fixed behavior for these KonsolePart properties.
-    if (name == u"BellMode") {
-        return 1;
+    if (name == u"ScrollBarPosition") {
+        return settings->showScrollBar() ? 1 : 2; // Konsole's ScrollBarRight and ScrollBarHidden.
     }
 
-    if (name == u"ScrollBarPosition") {
+    // Report Kwi's fixed behavior for these KonsolePart properties.
+    if (name == u"BellMode") {
         return 1;
     }
 
