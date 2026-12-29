@@ -8,3 +8,6 @@
 /compile_commands.json
 
 build/
+
+# Nix build output
+/result
