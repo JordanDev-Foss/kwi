@@ -1,4 +1,5 @@
 name: Sync with upstream KDE/kwi
+# Keeps this repo in sync with KDE/kwi while preserving flake.nix.
 
 on:
   schedule:
