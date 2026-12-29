@@ -16,7 +16,9 @@
 #include <chrono>
 #include <climits>
 #include <cstring>
+#include <poll.h>
 #include <sys/ioctl.h>
+#include <termios.h>
 #include <utility>
 
 namespace
@@ -24,6 +26,27 @@ namespace
 constexpr qsizetype maximumPendingInput = 4 * 1024 * 1024;
 constexpr qint64 readBudget = 256 * 1024;
 constexpr qint64 deviceWriteBudget = 64 * 1024;
+
+bool shouldDrainPty(int fd, bool closing)
+{
+    // On Linux, poll() makes pending PTY writes visible to FIONREAD.
+    pollfd pty{fd, POLLIN, 0};
+
+    if (poll(&pty, 1, 0) <= 0 || !(pty.revents & POLLIN)) {
+        return false;
+    }
+
+    // A background job can keep writing after the shell exits.
+    if (closing && !(pty.revents & POLLHUP)) {
+        return false;
+    }
+
+    // FreeBSD also reports POLLIN at EOF.
+    int available{0};
+
+    return ioctl(fd, FIONREAD, &available) == 0 && available > 0;
+}
+
 QString systemError(int error)
 {
     return QString::fromLocal8Bit(strerror(error));
@@ -92,6 +115,15 @@ bool PtyProcess::initialize(std::unique_ptr<ProcessController> controller, int m
 
         return false;
     }
+
+#ifdef IUTF8
+    if (masterFd < 0) {
+        if (termios attributes{}; device()->tcGetAttr(&attributes)) {
+            attributes.c_iflag |= IUTF8;
+            device()->tcSetAttr(&attributes);
+        }
+    }
+#endif
 
     connect(device(), &QIODevice::readyRead, this, &PtyProcess::readOutput);
     connect(device(), &QIODevice::bytesWritten, this, &PtyProcess::flushInput);
@@ -222,7 +254,9 @@ void PtyProcess::readOutput()
         }
     }
 
-    if (ptyDevice->masterFd() >= 0 && ptyDevice->bytesAvailable() > 0) {
+    const int fd{ptyDevice->masterFd()};
+
+    if (fd >= 0 && ptyDevice->bytesAvailable() > 0) {
         // Suspend intake while draining buffered output to give the GUI time to process input.
         ptyDevice->setSuspended(true);
 
@@ -247,9 +281,7 @@ void PtyProcess::readOutput()
 
     if (m_exitPending) {
         // QProcess::finished can arrive before KPtyDevice's final readyRead.
-        int available{0};
-
-        if (ptyDevice->masterFd() >= 0 && ioctl(ptyDevice->masterFd(), FIONREAD, &available) == 0 && available > 0) {
+        if (fd >= 0 && shouldDrainPty(fd, m_closing)) {
             ptyDevice->setSuspended(false);
 
             return;
@@ -281,7 +313,7 @@ void PtyProcess::close()
     m_closing = true;
     m_metadataTimer.stop();
 
-    if (m_process) {
+    if (m_process && !m_exitPending) {
         m_process->close();
     }
 }
@@ -325,9 +357,9 @@ bool PtyProcess::isBusy() const
     return isRunning() && m_process->processInfo().busy;
 }
 
-QString PtyProcess::workingDirectory() const
+std::optional<QString> PtyProcess::workingDirectory() const
 {
-    return m_process ? m_process->processInfo().directory : QString();
+    return m_process ? m_process->processInfo().directory : std::nullopt;
 }
 
 qint64 PtyProcess::processId() const
