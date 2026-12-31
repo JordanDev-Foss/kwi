@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:11+0000\n"
-"PO-Revision-Date: 2026-12-23 10:47+0200\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -1186,13 +1186,13 @@ msgstr "Saites atvērt tikai ar Ctrl+klikšķi"
 #, kde-format
 msgctxt "@title:group"
 msgid "Bell"
-msgstr ""
+msgstr "Zvans"
 
 #: src/declarative/settings/BehaviorSettings.qml:183
 #, kde-format
 msgctxt "@option:check"
 msgid "Flash the terminal border when the bell rings"
-msgstr ""
+msgstr "Zvana laikā zibsnīt termināļa apmali"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:34
 #, kde-format
@@ -1339,12 +1339,10 @@ msgid "Faint White"
 msgstr "Blāvi balts"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:47
-#, fuzzy, kde-format
-#| msgctxt "@info:accessibility"
-#| msgid "Uses the normal color, %1. Opens a color chooser."
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Uses the default color, %1. Opens a color chooser."
-msgstr "Izmanto parasto krāsu, %1. Atver krāsas izvēli."
+msgstr "Izmanto noklusējuma krāsu, %1. Atver krāsas izvēli."
 
 #: src/declarative/settings/ColorSchemeEditor.qml:48
 #, kde-format
@@ -1353,20 +1351,16 @@ msgid "Current color: %1. Opens a color chooser."
 msgstr "Pašreizējā krāsa: %1. Atver krāsas izvēli."
 
 #: src/declarative/settings/ColorSchemeEditor.qml:96
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Uses the normal color"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Uses the default color"
-msgstr "Izmanto parasto krāsu"
+msgstr "Izmanto noklusējuma krāsu"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:105
-#, fuzzy, kde-format
-#| msgctxt "@action:button %1 is a color name"
-#| msgid "Use normal color for %1"
+#, kde-format
 msgctxt "@action:button %1 is a color name"
 msgid "Use default color for %1"
-msgstr "Izmantot parasto krāsu: %1"
+msgstr "Izmantot noklusējuma krāsu: %1"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:132
 #, kde-format
@@ -1411,12 +1405,10 @@ msgid "Bold text"
 msgstr "Trekns teksts"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:314
-#, fuzzy, kde-format
-#| msgctxt "@info color scheme preview"
-#| msgid "Bold text"
+#, kde-format
 msgctxt "@info color scheme preview"
 msgid "Selected text"
-msgstr "Trekns teksts"
+msgstr "Atlasītais teksts"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:337
 #, kde-format
@@ -1504,35 +1496,28 @@ msgid "Faint Background"
 msgstr "Blāvs fons"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:419
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint text:"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection text:"
-msgstr "Blāvs teksts:"
+msgstr "Atlases teksts:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:421
-#, fuzzy, kde-format
-#| msgid "Paste Selection"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection Text"
-msgstr "Ielīmēt atlasi"
+msgstr "Atlases teksts"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:431
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint background:"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection background:"
-msgstr "Blāvs fons:"
+msgstr "Atlases fons:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:433
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint Background"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection Background"
-msgstr "Blāvs fons"
+msgstr "Atlases fons"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:441
 #, kde-format
@@ -1900,7 +1885,7 @@ msgstr "Priekšskatījums:"
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Remote tab title format:"
-msgstr "Attālināto ciļņu virsrakstu formāts:"
+msgstr "Attālo ciļņu virsrakstu formāts:"
 
 #: src/declarative/settings/TerminalSettings.qml:282
 #, kde-format
@@ -2713,37 +2698,37 @@ msgstr "Čaula"
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for approval"
-msgstr ""
+msgstr "Gaida apstiprinājumu"
 
 #: src/TerminalSession.cpp:275
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for an answer"
-msgstr ""
+msgstr "Gaida atbildi"
 
 #: src/TerminalSession.cpp:277
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication required"
-msgstr ""
+msgstr "Nepieciešama autentifikācija"
 
 #: src/TerminalSession.cpp:279
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for input"
-msgstr ""
+msgstr "Gaida ievadi"
 
 #: src/TerminalSession.cpp:283
 #, kde-format
 msgctxt "@info:status"
 msgid "Finished"
-msgstr ""
+msgstr "Pabeigts"
 
 #: src/TerminalSession.cpp:286
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed"
-msgstr ""
+msgstr "Neizdevās"
 
 #: src/TerminalSession.cpp:301
 #, kde-format
@@ -2785,27 +2770,25 @@ msgstr "Pauzēts"
 #, kde-format
 msgctxt "@info:tooltip %1 is the program status and %2 the percentage"
 msgid "%1 (%2%)"
-msgstr ""
+msgstr "%1 (%2 %)"
 
 #: src/TerminalSession.cpp:330
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Paused: %1%"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Task: %1"
-msgstr "Pauzēts: %1 %"
+msgstr "Uzdevums: %1"
 
 #: src/TerminalSession.cpp:331
 #, kde-format
 msgctxt "@info:tooltip %1 is the task name and %2 its message"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: src/TerminalTab.cpp:157
 #, kde-format
 msgctxt "@info:tooltip %1 is the pane number and %2 the program status"
 msgid "Pane %1: %2"
-msgstr ""
+msgstr "%1. rūts: %2"
 
 #: src/ui/LinkActions.cpp:67
 #, kde-format
