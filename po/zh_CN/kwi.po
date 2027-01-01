@@ -1334,12 +1334,10 @@ msgid "Faint White"
 msgstr "淡白"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:47
-#, fuzzy, kde-format
-#| msgctxt "@info:accessibility"
-#| msgid "Uses the normal color, %1. Opens a color chooser."
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Uses the default color, %1. Opens a color chooser."
-msgstr "使用正常颜色，%1。打开颜色选择器。"
+msgstr ""
 
 #: src/declarative/settings/ColorSchemeEditor.qml:48
 #, kde-format
@@ -1348,20 +1346,16 @@ msgid "Current color: %1. Opens a color chooser."
 msgstr "当前颜色：%1。打开颜色选择器。"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:96
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Uses the normal color"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Uses the default color"
-msgstr "使用正常颜色"
+msgstr ""
 
 #: src/declarative/settings/ColorSchemeEditor.qml:105
-#, fuzzy, kde-format
-#| msgctxt "@action:button %1 is a color name"
-#| msgid "Use normal color for %1"
+#, kde-format
 msgctxt "@action:button %1 is a color name"
 msgid "Use default color for %1"
-msgstr "使用 %1 的正常颜色"
+msgstr ""
 
 #: src/declarative/settings/ColorSchemeEditor.qml:132
 #, kde-format
@@ -1406,12 +1400,10 @@ msgid "Bold text"
 msgstr "加粗文本"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:314
-#, fuzzy, kde-format
-#| msgctxt "@info color scheme preview"
-#| msgid "Bold text"
+#, kde-format
 msgctxt "@info color scheme preview"
 msgid "Selected text"
-msgstr "加粗文本"
+msgstr ""
 
 #: src/declarative/settings/ColorSchemeEditor.qml:337
 #, kde-format
@@ -1499,35 +1491,28 @@ msgid "Faint Background"
 msgstr "淡色背景"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:419
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint text:"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection text:"
-msgstr "淡色文本："
+msgstr ""
 
 #: src/declarative/settings/ColorSchemeEditor.qml:421
-#, fuzzy, kde-format
-#| msgid "Paste Selection"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection Text"
-msgstr "粘贴选中内容"
+msgstr ""
 
 #: src/declarative/settings/ColorSchemeEditor.qml:431
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint background:"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection background:"
-msgstr "淡色背景："
+msgstr ""
 
 #: src/declarative/settings/ColorSchemeEditor.qml:433
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint Background"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection Background"
-msgstr "淡色背景"
+msgstr ""
 
 #: src/declarative/settings/ColorSchemeEditor.qml:441
 #, kde-format
@@ -2766,12 +2751,10 @@ msgid "%1 (%2%)"
 msgstr ""
 
 #: src/TerminalSession.cpp:330
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Paused: %1%"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Task: %1"
-msgstr "已暂停：%1%"
+msgstr ""
 
 #: src/TerminalSession.cpp:331
 #, kde-format
