@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kwi\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:11+0000\n"
-"PO-Revision-Date: 2026-12-24 10:25+0400\n"
+"PO-Revision-Date: 2026-12-31 10:27+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -1189,13 +1189,13 @@ msgstr "اطلب Ctrl عند النقر على الروابط"
 #, kde-format
 msgctxt "@title:group"
 msgid "Bell"
-msgstr ""
+msgstr "الجرس"
 
 #: src/declarative/settings/BehaviorSettings.qml:183
 #, kde-format
 msgctxt "@option:check"
 msgid "Flash the terminal border when the bell rings"
-msgstr ""
+msgstr "وميض حدود الطرفية عند رنين الجرس"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:34
 #, kde-format
@@ -1342,12 +1342,10 @@ msgid "Faint White"
 msgstr "أبيض باهت"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:47
-#, fuzzy, kde-format
-#| msgctxt "@info:accessibility"
-#| msgid "Uses the normal color, %1. Opens a color chooser."
+#, kde-format
 msgctxt "@info:accessibility"
 msgid "Uses the default color, %1. Opens a color chooser."
-msgstr "يستخدم اللون العادي، %1. يفتح منتقي ألوان."
+msgstr "يستخدم اللون المبدئي، %1. يفتح منتقي ألوان."
 
 #: src/declarative/settings/ColorSchemeEditor.qml:48
 #, kde-format
@@ -1356,20 +1354,16 @@ msgid "Current color: %1. Opens a color chooser."
 msgstr "اللون الحالي: %1. يفتح منتقي الألوان."
 
 #: src/declarative/settings/ColorSchemeEditor.qml:96
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Uses the normal color"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Uses the default color"
-msgstr "يستخدم اللون العادي"
+msgstr "يستخدم اللون المبدئي"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:105
-#, fuzzy, kde-format
-#| msgctxt "@action:button %1 is a color name"
-#| msgid "Use normal color for %1"
+#, kde-format
 msgctxt "@action:button %1 is a color name"
 msgid "Use default color for %1"
-msgstr "استخدم اللون العادي لـ %1"
+msgstr "استخدم اللون المبدئي لـ %1"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:132
 #, kde-format
@@ -1414,12 +1408,10 @@ msgid "Bold text"
 msgstr "نص عريض"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:314
-#, fuzzy, kde-format
-#| msgctxt "@info color scheme preview"
-#| msgid "Bold text"
+#, kde-format
 msgctxt "@info color scheme preview"
 msgid "Selected text"
-msgstr "نص عريض"
+msgstr "النص المحدد"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:337
 #, kde-format
@@ -1507,35 +1499,28 @@ msgid "Faint Background"
 msgstr "خلفية باهتة"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:419
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint text:"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection text:"
-msgstr "نص باهت:"
+msgstr "نص التحديد:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:421
-#, fuzzy, kde-format
-#| msgid "Paste Selection"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection Text"
-msgstr "ألصق التحديد"
+msgstr "نص التحديد"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:431
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint background:"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection background:"
-msgstr "خلفية باهتة:"
+msgstr "خلفية التحديد:"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:433
-#, fuzzy, kde-format
-#| msgctxt "@label:color"
-#| msgid "Faint Background"
+#, kde-format
 msgctxt "@label:color"
 msgid "Selection Background"
-msgstr "خلفية باهتة"
+msgstr "خلفية التحديد"
 
 #: src/declarative/settings/ColorSchemeEditor.qml:441
 #, kde-format
@@ -2711,37 +2696,37 @@ msgstr "الصدَفة"
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for approval"
-msgstr ""
+msgstr "بانتظار الموافقة"
 
 #: src/TerminalSession.cpp:275
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for an answer"
-msgstr ""
+msgstr "بانتظار إجابة"
 
 #: src/TerminalSession.cpp:277
 #, kde-format
 msgctxt "@info:status"
 msgid "Authentication required"
-msgstr ""
+msgstr "الاستيثاق مطلوب"
 
 #: src/TerminalSession.cpp:279
 #, kde-format
 msgctxt "@info:status"
 msgid "Waiting for input"
-msgstr ""
+msgstr "بانتظار الإدخال"
 
 #: src/TerminalSession.cpp:283
 #, kde-format
 msgctxt "@info:status"
 msgid "Finished"
-msgstr ""
+msgstr "انتهى"
 
 #: src/TerminalSession.cpp:286
 #, kde-format
 msgctxt "@info:status"
 msgid "Failed"
-msgstr ""
+msgstr "فشل"
 
 #: src/TerminalSession.cpp:301
 #, kde-format
@@ -2783,27 +2768,25 @@ msgstr "مُلبثة"
 #, kde-format
 msgctxt "@info:tooltip %1 is the program status and %2 the percentage"
 msgid "%1 (%2%)"
-msgstr ""
+msgstr "%1 (%2%)"
 
 #: src/TerminalSession.cpp:330
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Paused: %1%"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Task: %1"
-msgstr "مُلبثة: %1%"
+msgstr "المهمة: %1"
 
 #: src/TerminalSession.cpp:331
 #, kde-format
 msgctxt "@info:tooltip %1 is the task name and %2 its message"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: src/TerminalTab.cpp:157
 #, kde-format
 msgctxt "@info:tooltip %1 is the pane number and %2 the program status"
 msgid "Pane %1: %2"
-msgstr ""
+msgstr "اللوحة %1: %2"
 
 #: src/ui/LinkActions.cpp:67
 #, kde-format
